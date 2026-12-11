@@ -1,0 +1,752 @@
+/* OBSIDIAN — responsive layer.
+   Desktop stays as designed (1180–1440 px). Below 1180 px the layout switches to
+   tablet and phone: menu drawer, stacked grids, one-column vehicle cards. */
+
+/* ------------------------------------------------------------------ mobile menu */
+
+.nav-mobile {
+  display: none;
+  position: relative;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.nav-mobile summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 2px;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.nav-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-mobile-icon {
+  transition: transform 0.25s var(--ease);
+}
+
+.nav-mobile[open] .nav-mobile-icon {
+  transform: rotate(90deg);
+}
+
+.nav-mobile-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 60;
+  width: min(340px, calc(100vw - 32px));
+  padding: 10px 20px 20px;
+  border: 1px solid var(--line-warm);
+  background: #080b10;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.nav-mobile-links {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.nav-mobile-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(38, 51, 66, 0.75);
+  color: var(--body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.nav-mobile-links a[aria-current='page'] {
+  color: var(--champagne);
+}
+
+.nav-mobile .btn {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ under 1180 */
+
+@media (max-width: 1179px) {
+  :root {
+    --gutter: clamp(18px, 3.6vw, 40px);
+  }
+
+  .nav-desktop,
+  .btn-header {
+    display: none;
+  }
+
+  .nav-mobile {
+    display: block;
+  }
+
+  .header-inner {
+    position: relative;
+    min-height: 72px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 33px;
+  }
+
+  .brand-word {
+    font-size: 13px;
+  }
+
+  /* catalogue: filters above the grid */
+  .catalog-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 34px;
+  }
+
+  .filters {
+    position: static;
+    top: auto;
+  }
+
+  .filters-head {
+    padding-bottom: 12px;
+  }
+
+  .filter-group {
+    padding: 4px 0;
+  }
+
+  .filter-group summary {
+    min-height: 44px;
+    padding: 10px 0;
+  }
+
+  .filter-list a {
+    padding: 8px 0;
+  }
+
+  /* section headers and splits stack */
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  }
+
+  .split,
+  .split--top,
+  .split--reverse {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .split--reverse .split-media,
+  .split--reverse .split-copy {
+    order: 0;
+  }
+
+  .split-copy h2 {
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+  }
+
+  /* home hero: shorter, type scales with the viewport */
+  .hero {
+    min-height: clamp(560px, 88vh, 780px);
+  }
+
+  .hero-inner {
+    padding-top: 120px;
+    padding-bottom: 44px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.6rem, 10.5vw, 6rem);
+    margin: 22px 0 26px;
+  }
+
+  .hero-copy {
+    font-size: 0.96rem;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions .btn {
+    padding-inline: 20px;
+  }
+
+  .page-hero {
+    min-height: clamp(320px, 42vh, 460px);
+  }
+
+  .page-hero-inner {
+    padding-block: 100px 36px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2rem, 7.4vw, 4rem);
+  }
+
+  .page-head-inner {
+    padding-block: 100px 44px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(2rem, 7vw, 3.8rem);
+  }
+
+  /* grids */
+  .brand-grid {
+    gap: 16px;
+  }
+
+  .tech-topic,
+  .tech-topic--reverse {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .tech-topic--reverse .tech-copy,
+  .tech-topic--reverse .tech-figure {
+    order: 0;
+  }
+
+  .tech-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .legal-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .legal-aside {
+    position: static;
+    top: auto;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .jump-nav {
+    flex-direction: column;
+    margin-top: 28px;
+  }
+
+  .jump-nav a {
+    justify-content: flex-start;
+  }
+
+  .jump-nav a span {
+    margin-left: auto;
+  }
+
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notice-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .featured-vehicle {
+    margin-bottom: 26px;
+  }
+
+  .vehicle-card--feature {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-card--feature .vehicle-media {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .vehicle-card--feature .vehicle-name {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+  }
+
+  /* touch targets */
+  .link-arrow {
+    min-height: 32px;
+  }
+
+  .filters-reset,
+  .footer-col a,
+  .legal-aside a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+  }
+
+  .footer-col a {
+    display: flex;
+  }
+}
+
+/* header fits 1180–1279 px without a scrollbar */
+@media (min-width: 1180px) and (max-width: 1279px) {
+  .header-inner {
+    gap: 10px;
+  }
+
+  .nav-desktop {
+    gap: 12px;
+  }
+
+  .nav-desktop a {
+    letter-spacing: 0.12em;
+  }
+
+  .btn-header {
+    padding-inline: 14px;
+  }
+
+  .brand-word {
+    letter-spacing: 0.26em;
+  }
+}
+
+/* ------------------------------------------------------------------ under 900 */
+
+@media (max-width: 900px) {
+  .vehicle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .vehicle-grid--catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tech-teaser {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .model-viewport {
+    aspect-ratio: 16 / 10;
+  }
+
+  .results-bar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .results-note {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .facts div:nth-child(odd),
+  .facts div:nth-child(even) {
+    padding-right: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ under 620 */
+
+@media (max-width: 620px) {
+  .vehicle-grid,
+  .vehicle-grid--catalog,
+  .vehicle-grid--selected {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .chain-stage {
+    min-height: 520px;
+  }
+
+  .chain-scrim {
+    background:
+      linear-gradient(180deg, rgba(5, 8, 12, 0.9) 0%, rgba(5, 8, 12, 0.58) 48%, rgba(5, 8, 12, 0.9) 100%),
+      linear-gradient(90deg, rgba(5, 8, 12, 0.7) 0%, transparent 74%);
+  }
+
+  .chain-copy {
+    background: linear-gradient(90deg, rgba(5, 8, 12, 0.98) 0%, rgba(5, 8, 12, 0.92) 62%, transparent 96%);
+  }
+
+  .chain-copy h2 {
+    font-size: clamp(2.3rem, 10.5vw, 3.2rem);
+  }
+
+  .model-viewport {
+    aspect-ratio: 4 / 3;
+  }
+
+  .model-caption {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.64rem;
+  }
+
+  .model-drag {
+    display: none;
+  }
+
+  .model-badge {
+    top: 12px;
+    left: 12px;
+  }
+
+  .model-toggle {
+    top: 12px;
+    right: 12px;
+  }
+
+  .vehicle-body {
+    padding: 20px 18px 18px;
+  }
+
+  .section {
+    padding-block: clamp(48px, 12vw, 72px);
+  }
+
+  .hero {
+    min-height: clamp(500px, 82vh, 660px);
+  }
+
+  .hero-inner {
+    padding-top: 92px;
+    padding-bottom: 34px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 11.4vw, 3.4rem);
+    line-height: 0.94;
+    margin: 18px 0 22px;
+  }
+
+  .hero-copy {
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero-foot {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero-stats {
+    gap: 22px;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .page-hero {
+    min-height: 300px;
+  }
+
+  .page-hero-inner {
+    padding-block: 84px 28px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.8rem, 8.6vw, 2.6rem);
+    line-height: 1;
+  }
+
+  .page-hero-copy {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .page-head-inner {
+    padding-block: 84px 34px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(1.8rem, 8.4vw, 2.6rem);
+  }
+
+  .breadcrumb {
+    margin-bottom: 18px;
+  }
+
+  .navbar,
+  .jump-nav {
+    margin-top: 22px;
+  }
+
+  .section-head {
+    padding-bottom: 22px;
+    margin-bottom: 26px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.7rem, 7vw, 2.3rem);
+  }
+
+  .split-copy h2,
+  .catalog-outro h2,
+  .cta h2 {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .brand-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-index {
+    grid-template-columns: 1fr;
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-facts,
+  .prose-list div {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-facts {
+    gap: 10px;
+  }
+
+  .footer-cols {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .form-grid,
+  .dialog-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    padding: 14px 16px;
+  }
+
+  /* readable labels instead of 6–8 px micro type on phones */
+  .vehicle-specs dt,
+  .brand-meta,
+  .brand-models span,
+  .brand-facts dt,
+  .facts dt,
+  .aero-tabs label,
+  .aero-tabs label span,
+  .filter-count,
+  .hero-stats dt,
+  .eyebrow {
+    font-size: 9px;
+  }
+
+  .vehicle-specs dd {
+    font-size: 12px;
+  }
+
+  .vehicle-brand,
+  .nav-mobile-links a,
+  .link-arrow {
+    font-size: 10px;
+  }
+
+  .hero-access,
+  .vehicle-price {
+    font-size: 9px;
+  }
+
+  .dialog-body {
+    padding: 18px 16px 20px;
+  }
+
+  .dialog-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .catalog-note,
+  .results-note {
+    font-size: 0.78rem;
+  }
+}
+
+/* ------------------------------------------------------------------ small phones */
+
+@media (max-width: 860px) {
+  .lineage {
+    padding-block: 64px;
+  }
+
+  .lineage-head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .lineage-title {
+    font-size: clamp(2rem, 9vw, 3.4rem);
+  }
+
+  .lineage-lede {
+    max-width: 100%;
+  }
+
+  .lineage-tree {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 8px 0 0 34px;
+  }
+
+  .lineage-svg {
+    display: none;
+  }
+
+  .lineage-tree::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 72px;
+    left: 12px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(216, 195, 160, 0.55), rgba(216, 195, 160, 0.16));
+    transform: scaleY(var(--draw, 1));
+    transform-origin: top;
+  }
+
+  .lineage-item {
+    position: relative;
+    align-self: stretch;
+    align-items: flex-start;
+    padding: 16px 0 16px 18px;
+    text-align: left;
+  }
+
+  .lineage-item::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -22px;
+    width: 22px;
+    height: 1px;
+    background: rgba(216, 195, 160, 0.4);
+  }
+
+  .lineage-item::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 3px);
+    left: -26px;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--champagne);
+    background: var(--canvas);
+    transform: rotate(45deg);
+  }
+
+  .lineage-item--left,
+  .lineage-item--right {
+    grid-column: auto;
+  }
+
+  .lineage-mark {
+    position: relative;
+    grid-column: auto;
+    grid-row: auto;
+    align-self: flex-start;
+    margin: 24px 0 0 -22px;
+  }
+}
+
+@media (max-width: 400px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .brand-word {
+    letter-spacing: 0.24em;
+    font-size: 12px;
+  }
+
+  .nav-mobile summary {
+    font-size: 9px;
+    gap: 7px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 11.6vw, 2.8rem);
+  }
+
+  .stat-grid,
+  .hero-stats {
+    gap: 16px;
+  }
+
+  .aero-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aero-tabs label {
+    min-width: 0;
+    overflow: hidden;
+  }
+}

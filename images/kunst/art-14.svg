@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" role="img">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17110e"/>
+      <stop offset="0.55" stop-color="#33251d" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#17110e"/>
+    </linearGradient>
+    <radialGradient id="veil" cx="0.42" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#8a5d31" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#33251d" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#17110e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="3" seed="176" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.12"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#17110e"/>
+  <rect width="1200" height="900" fill="url(#field)" opacity="0.7"/>
+  <g>
+      <g transform="translate(600 450)">
+        <circle r="74" fill="none" stroke="#c08b4d" stroke-width="2" opacity="0.64"/><circle r="148" fill="none" stroke="#e6d8c7" stroke-width="1" opacity="0.5599999999999999"/><circle r="222" fill="none" stroke="#c08b4d" stroke-width="1" opacity="0.48"/><circle r="296" fill="none" stroke="#e6d8c7" stroke-width="1" opacity="0.39999999999999997"/><circle r="370" fill="none" stroke="#c08b4d" stroke-width="1" opacity="0.31999999999999995"/>
+        <path d="M-360 0H360" stroke="#e6d8c7" stroke-width="1" opacity="0.28"/>
+      </g>
+      <rect x="100" y="92" width="1000" height="716" fill="none" stroke="#e6d8c7" stroke-width="1" opacity="0.18"/>
+    </g>
+  <rect width="1200" height="900" filter="url(#grain)" opacity="0.55" style="mix-blend-mode:overlay"/>
+  <rect x="0.5" y="0.5" width="1199" height="899" fill="none" stroke="#e6d8c7" stroke-width="1" opacity="0.14"/>
+</svg>
